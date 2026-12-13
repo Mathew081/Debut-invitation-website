@@ -1,0 +1,76 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #fffaf5;
+  --color-blush: #f3dadd;
+  --color-dusty: #c9959c;
+  --color-babyblue: #dceaf2;
+  --color-lavender: #e7dff0;
+  --color-sage: #dde8dc;
+  --color-umber: #78675e;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Jost", system-ui, sans-serif;
+  --font-script: "Pinyon Script", cursive;
+
+  --animate-sway: sway 7s ease-in-out infinite;
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
+  --animate-flutter: flutter 1.4s ease-in-out infinite;
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes flutter {
+    0%, 100% { transform: scaleX(1); }
+    50% { transform: scaleX(0.4); }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 0.55; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-ivory);
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    color: var(--color-umber);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Soft watercolor washes behind the envelope and hero */
+.garden-wash {
+  background:
+    radial-gradient(60% 50% at 18% 14%, var(--color-blush) 0%, transparent 70%),
+    radial-gradient(55% 45% at 86% 24%, var(--color-lavender) 0%, transparent 70%),
+    radial-gradient(60% 50% at 50% 96%, var(--color-sage) 0%, transparent 70%),
+    radial-gradient(45% 40% at 8% 88%, var(--color-babyblue) 0%, transparent 70%),
+    var(--color-ivory);
+}
+
+/* Static paper grain (rendered once, no animation cost) */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .47 0 0 0 0 .4 0 0 0 0 .37 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
