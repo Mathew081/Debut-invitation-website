@@ -1,16 +1,25 @@
-# React + Vite
+### Debut Invitation Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive, mobile-first debut invitation inspired by an enchanted garden and romantic watercolor storybooks. Guests first see a sealed envelope. Tapping the wax seal opens the flap, lifts the invitation card, and then reveals the full invitation website.
 
-Currently, two official plugins are available:
+### Features
+Interactive envelope opening. Wax seal, 3D flap, rising invitation card, then a transition into the site. It only plays once and works with touch, mouse and keyboard.
+Hero with floating butterflies, swaying blooms and a gentle scroll parallax.
+Event details with date, time, venue, address and a button that opens the map in a new tab.
+Dress code shown as color swatches, with colors to wear and colors to avoid.
+Gift ideas grouped into categories, with nested items and shade suggestions.
+Debut traditions (Letters & Gifts, Roses, Blue Bills) as numbered lists with quick navigation.
+Photo gallery with hover zoom and a lightbox (Esc, arrow keys and buttons).
+Closing message and a final garden scene.
+Responsive and accessible. Layouts adapt from phones to desktops, and prefers-reduced-motion is respected.
+Tech Stack
+Tool	Used for
+React (JavaScript, JSX)	Components and UI
+Vite	Dev server and production build
+Tailwind CSS v4 (@tailwindcss/vite)	Styling and design tokens
+Motion (motion/react)	Envelope sequence, scroll reveals, staggered lists, lightbox
+Lucide React	Icons
+CSS keyframes	Flower sway, butterfly wings, seal pulse
+Google Fonts	Cormorant Garamond, Jost, Pinyon Script
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+There is no backend, database or environment variables. The site is fully static.
