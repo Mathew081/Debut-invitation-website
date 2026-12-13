@@ -3,8 +3,9 @@ export const invitation = {
   tagline: "You're cordially invited to celebrate a beautiful milestone.",
   celebrant: {
     first: 'Miel Keszaih',
-    last: 'Espiritu',
-    full: 'Miel Keszaih Espiritu',
+    middle:' T.',
+    last: ' Espiritu',
+    full: 'Miel Keszaih T. Espiritu',
     initial: 'M',
   },
   date: {

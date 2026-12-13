@@ -7,11 +7,11 @@ const EASE = [0.22, 1, 0.36, 1]
 
 // Opening timeline (seconds). Change these to speed up or slow down the sequence.
 const SEAL_FADE = 0.5 // wax seal fades away
-const FLAP_DELAY = 2.4 // flap starts as the seal is fading
-const FLAP_DUR = 3.0 // flap opens
+const FLAP_DELAY = 0.4 // flap starts as the seal is fading
+const FLAP_DUR = 1.0 // flap opens
 const CARD_DELAY = FLAP_DELAY + FLAP_DUR // letter starts rising once the flap is open
 const CARD_DUR = 1.5 // letter rises for 1.5s
-const HOLD = 5.0 // letter stays in view for 2s, then the website opens
+const HOLD = 2.0 // letter stays in view for 2s, then the website opens
 const FLAP_BEHIND_AT = (FLAP_DELAY + FLAP_DUR / 2) * 1000 // flap passes vertical
 const SITE_OPENS_AT = (CARD_DELAY + CARD_DUR + HOLD) * 1000
 
@@ -107,7 +107,7 @@ function InvitationCard() {
           You're invited to
         </p>
         <h2 className="font-serif text-[clamp(1.15rem,5.4vw,1.9rem)] font-medium leading-[1.05] text-umber">
-          {celebrant.first}
+          {celebrant.first} {celebrant.middle}
           <br />
           {celebrant.last}
         </h2>
@@ -118,7 +118,7 @@ function InvitationCard() {
   )
 }
 
-export default function Envelope({ onOpen }) {
+export default function Envelope({ onOpen, onSealTap }) {
   const reduce = useReducedMotion()
   const [open, setOpen] = useState(false)
   const [flapBehind, setFlapBehind] = useState(false)
@@ -127,6 +127,7 @@ export default function Envelope({ onOpen }) {
   const handleSeal = () => {
     if (locked.current) return // opens once; ignore repeat taps
     locked.current = true
+    onSealTap?.() // starts the background music (needs this tap)
     setOpen(true)
   }
 
