@@ -39,6 +39,7 @@ export const traditions = [
       'Marlon Espiritu',
       'Curt Gutierrez',
       'Micco Gutierrez',
+      'Joey Espiritu',
       'Arzy Klein Espiritu',
       'Argel Espiritu',
       'Anthony Morales',

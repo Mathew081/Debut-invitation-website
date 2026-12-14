@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { ChevronDown } from 'lucide-react'
 import { invitation } from '../data/invitation'
 import { Bloom, Butterfly } from './Botanicals'
 
@@ -31,6 +32,8 @@ export default function Hero() {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const decorY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, 80])
+  // the scroll cue fades out as soon as the guest starts scrolling
+  const cueOpacity = useTransform(scrollYProgress, [0, 0.12], [1, 0])
 
   return (
     <section
@@ -76,6 +79,26 @@ export default function Hero() {
         <motion.p variants={item} className="mt-1 text-sm tracking-wide">
           {date.time}
         </motion.p>
+      </motion.div>
+      <motion.div
+        style={{ opacity: cueOpacity }}
+        className="pointer-events-none absolute inset-x-0 bottom-6 z-10 flex justify-center"
+      >
+        <motion.a
+          href="#details"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 2.2, duration: 0.8 }}
+          className="pointer-events-auto flex min-h-11 flex-col items-center gap-1 px-4 text-sm tracking-wide text-umber focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-umber"
+        >
+          Scroll down to see more
+          <motion.span
+            animate={{ y: [0, 6, 0] }}
+            transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            <ChevronDown className="h-5 w-5 text-[#9A5F6B]" aria-hidden="true" />
+          </motion.span>
+        </motion.a>
       </motion.div>
     </section>
   )
